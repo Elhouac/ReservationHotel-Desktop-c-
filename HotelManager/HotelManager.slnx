@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="HotelManager.BackOffice/HotelManager.BackOffice.csproj" />
+  <Project Path="HotelManager.Core/HotelManager.Core.csproj" />
+  <Project Path="HotelManager.FrontOffice/HotelManager.FrontOffice.csproj" />
+</Solution>
