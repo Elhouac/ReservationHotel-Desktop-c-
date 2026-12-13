@@ -64,6 +64,7 @@ namespace HotelManager.BackOffice
                     feuille.Columns().AdjustToContents();
 
                     workbook.SaveAs(dialog.FileName);
+                    Journal.Enregistrer("Export Excel", CmbChoix.Text);
 
                     MessageBox.Show("Export Excel réussi !");
                 }
@@ -135,6 +136,7 @@ namespace HotelManager.BackOffice
                             writer.WriteLine();
                         }
                     }
+                    Journal.Enregistrer("Export CSV", CmbChoix.Text);
 
                     MessageBox.Show("Export CSV réussi !");
                 }

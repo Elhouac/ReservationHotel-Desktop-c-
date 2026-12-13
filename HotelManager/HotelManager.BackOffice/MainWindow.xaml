@@ -51,7 +51,9 @@
             <Button Content="Export des données"
                     Height="45" Margin="10,5"
                     Click="Export_Click"/>
-            
+            <Button Content="Historique des actions"
+                    Height="45" Margin="10,5"
+                    Click="Historique_Click"/>
             <Button Content="Quitter"
                     Height="45" Margin="10,20"
                     Click="Quitter_Click"/>

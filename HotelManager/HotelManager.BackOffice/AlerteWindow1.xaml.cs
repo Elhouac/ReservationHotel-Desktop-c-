@@ -56,6 +56,7 @@ namespace HotelManager.BackOffice
             try
             {
                 repo.MarquerCommeLue(a.IdAlerte);
+                Journal.Enregistrer("Lecture alerte", "ID : " + a.IdAlerte);
 
                 ChargerAlertes();
 
@@ -73,6 +74,7 @@ namespace HotelManager.BackOffice
             try
             {
                 repo.MarquerToutesCommeLues();
+                Journal.Enregistrer("Lecture alertes", "Toutes les alertes");
 
                 ChargerAlertes();
 

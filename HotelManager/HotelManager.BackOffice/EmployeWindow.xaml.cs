@@ -70,6 +70,7 @@ namespace HotelManager.BackOffice
                     TxtPassword.Password);
 
                 repo.Ajouter(emp);
+                Journal.Enregistrer("Ajout employe", emp.Nom + " " + emp.Prenom);
 
                 ChargerEmployes();
                 Vider();
@@ -105,6 +106,7 @@ namespace HotelManager.BackOffice
                 emp.Fonction = TxtFonction.Text.Trim();
 
                 repo.Modifier(emp);
+                Journal.Enregistrer("Modification employe", "ID : " + emp.IdPersonne);
 
                 ChargerEmployes();
                 Vider();
@@ -135,6 +137,7 @@ namespace HotelManager.BackOffice
                 try
                 {
                     repo.Supprimer(emp.IdPersonne);
+                    Journal.Enregistrer("Desactivation employe", "ID : " + emp.IdPersonne);
 
                     ChargerEmployes();
                     Vider();

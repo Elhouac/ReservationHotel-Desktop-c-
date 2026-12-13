@@ -1,10 +1,25 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
+using System.Windows;
+using HotelManager.Core.Repositories;
 
 namespace HotelManager.BackOffice
 {
-    internal class Journal
+    public static class Journal
     {
+        public static void Enregistrer(string action, string details)
+        {
+            try
+            {
+                HistoriqueRepository repo =
+                    new HistoriqueRepository();
+
+                repo.Ajouter(action, details);
+            }
+            catch (Exception)
+            {
+                MessageBox.Show(
+                    "Action effectuée, mais historique non enregistré !");
+            }
+        }
     }
 }

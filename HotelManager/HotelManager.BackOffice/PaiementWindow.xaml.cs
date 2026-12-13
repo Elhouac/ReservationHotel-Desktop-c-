@@ -76,6 +76,7 @@ namespace HotelManager.BackOffice
                 p.ModePaiement = CmbMode.Text;
 
                 repo.Ajouter(p);
+                Journal.Enregistrer("Ajout paiement", "Reservation " + p.IdReservation + " - " + p.Montant + " DH");
 
                 ChargerPaiements();
                 Vider();
@@ -106,6 +107,7 @@ namespace HotelManager.BackOffice
                 try
                 {
                     repo.Annuler(p.IdPaiement);
+                    Journal.Enregistrer("Annulation paiement", "ID : " + p.IdPaiement);
 
                     ChargerPaiements();
                     Vider();

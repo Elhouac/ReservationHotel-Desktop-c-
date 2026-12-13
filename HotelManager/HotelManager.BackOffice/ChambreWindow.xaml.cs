@@ -60,6 +60,7 @@ namespace HotelManager.BackOffice
                 c.Etat = CmbEtat.Text;
 
                 repo.Ajouter(c);
+                Journal.Enregistrer("Ajout chambre", "Chambre " + c.Numero);
 
                 ChargerChambres();
                 Vider();
@@ -93,6 +94,7 @@ namespace HotelManager.BackOffice
                 c.Etat = CmbEtat.Text;
 
                 repo.Modifier(c);
+                Journal.Enregistrer("Modification chambre", "Chambre " + c.Numero);
 
                 ChargerChambres();
                 Vider();
@@ -123,6 +125,7 @@ namespace HotelManager.BackOffice
                 try
                 {
                     repo.Supprimer(c.IdChambre);
+                    Journal.Enregistrer("Suppression chambre", "Chambre " + c.Numero);
 
                     ChargerChambres();
                     Vider();

@@ -1,12 +1,59 @@
 ﻿<Window x:Class="HotelManager.BackOffice.HistoriqueWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:HotelManager.BackOffice"
-        mc:Ignorable="d"
-        Title="HistoriqueWindow" Height="450" Width="800">
-    <Grid>
-        
-    </Grid>
+        Title="Historique des actions"
+        Height="550" Width="1000"
+        WindowStartupLocation="CenterScreen">
+
+    <DockPanel Margin="20">
+
+        <StackPanel DockPanel.Dock="Top">
+
+            <TextBlock Text="Historique des actions"
+                       FontSize="25"
+                       FontWeight="Bold"
+                       Margin="0,0,0,20"/>
+
+            <Button Content="Actualiser"
+                    Width="120"
+                    Height="35"
+                    HorizontalAlignment="Left"
+                    Margin="0,0,0,15"
+                    Click="Actualiser_Click"/>
+
+        </StackPanel>
+
+        <DataGrid x:Name="DgHistorique"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  CanUserAddRows="False">
+
+            <DataGrid.Columns>
+
+                <DataGridTextColumn Header="ID"
+                    Binding="{Binding IdHistorique}"
+                    Width="50"/>
+
+                <DataGridTextColumn Header="Utilisateur"
+                    Binding="{Binding IdPersonne}"
+                    Width="100"/>
+
+                <DataGridTextColumn Header="Action"
+                    Binding="{Binding Action}"
+                    Width="*"/>
+
+                <DataGridTextColumn Header="Détails"
+                    Binding="{Binding Details}"
+                    Width="2*"/>
+
+                <DataGridTextColumn Header="Date"
+                    Binding="{Binding DateAction,
+                    StringFormat=dd/MM/yyyy HH:mm}"
+                    Width="150"/>
+
+            </DataGrid.Columns>
+
+        </DataGrid>
+
+    </DockPanel>
 </Window>

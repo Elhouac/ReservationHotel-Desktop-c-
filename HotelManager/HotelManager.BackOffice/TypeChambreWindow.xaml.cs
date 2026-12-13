@@ -47,6 +47,7 @@ namespace HotelManager.BackOffice
             try
             {
                 repository.Ajouter(LireFormulaire());
+                Journal.Enregistrer("Ajout type chambre", TxtNom.Text);
                 MessageBox.Show("Ajout effectué !");
                 ChargerDonnees();
             }
@@ -58,6 +59,7 @@ namespace HotelManager.BackOffice
             try
             {
                 repository.Modifier(LireFormulaire());
+                Journal.Enregistrer("Modification type chambre", TxtNom.Text);
                 MessageBox.Show("Modification effectuée !");
                 ChargerDonnees();
             }
@@ -71,6 +73,7 @@ namespace HotelManager.BackOffice
             try
             {
                 repository.Supprimer(idSelectionne);
+                Journal.Enregistrer("Suppression type chambre", "ID : " + idSelectionne);
                 MessageBox.Show("Suppression effectuée !");
                 ChargerDonnees();
             }
