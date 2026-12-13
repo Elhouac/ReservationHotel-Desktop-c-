@@ -11,19 +11,32 @@ namespace HotelManager.BackOffice
 
         private void Types_Click(object sender, RoutedEventArgs e)
         {
-            TypeChambreWindow fenetre = new TypeChambreWindow();
-            fenetre.ShowDialog();
+            TypeChambreWindow f = new TypeChambreWindow();
+            f.ShowDialog();
         }
 
         private void Chambres_Click(object sender, RoutedEventArgs e)
         {
-            ChambreWindow fenetre = new ChambreWindow();
-            fenetre.ShowDialog();
+            ChambreWindow f = new ChambreWindow();
+            f.ShowDialog();
         }
+
         private void Employes_Click(object sender, RoutedEventArgs e)
         {
-            EmployeWindow fenetre = new EmployeWindow();
-            fenetre.ShowDialog();
+            EmployeWindow f = new EmployeWindow();
+            f.ShowDialog();
+        }
+
+        private void Paiements_Click(object sender, RoutedEventArgs e)
+        {
+            PaiementWindow f = new PaiementWindow();
+            f.ShowDialog();
+        }
+
+        private void Alertes_Click(object sender, RoutedEventArgs e)
+        {
+            AlerteWindow f = new AlerteWindow();
+            f.ShowDialog();
         }
     }
 }

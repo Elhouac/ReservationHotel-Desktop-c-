@@ -11,19 +11,21 @@
                    Margin="0,0,0,30"/>
 
         <Button Content="Gestion des types de chambres"
-                Height="45"
-                Margin="5"
+                Height="45" Margin="5"
                 Click="Types_Click"/>
 
         <Button Content="Gestion des chambres"
-                Height="45"
-                Margin="5"
+                Height="45" Margin="5"
                 Click="Chambres_Click"/>
+
         <Button Content="Gestion des employés"
-      Height="45"
-      Margin="5"
-      Click="Employes_Click"/>
+                Height="45" Margin="5"
+                Click="Employes_Click"/>
+
+        <Button Content="Gestion des paiements"
+                Height="45" Margin="5"
+                Click="Paiements_Click"/>
 
     </StackPanel>
-  
+
 </Window>
