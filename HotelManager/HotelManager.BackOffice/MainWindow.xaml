@@ -47,6 +47,14 @@
             <Button Content="Alertes"
                     Height="45" Margin="10,5"
                     Click="Alertes_Click"/>
+
+            <Button Content="Clients"
+                    Height="45" Margin="10,5"
+                    Click="Clients_Click"/>
+
+            <Button Content="Réservations"
+                    Height="45" Margin="10,5"
+                    Click="Reservations_Click"/>
             
             <Button Content="Export des données"
                     Height="45" Margin="10,5"

@@ -1,6 +1,9 @@
 ﻿using System;
 using System.Windows;
+using System.Windows.Controls;
 using HotelManager.Core.Repositories;
+using HotelManager.Core.Services;
+using HotelManager.BackOffice.Views;
 
 namespace HotelManager.BackOffice
 {
@@ -12,6 +15,28 @@ namespace HotelManager.BackOffice
         {
             InitializeComponent();
             ChargerDashboard();
+        }
+
+        private void Clients_Click(object sender, RoutedEventArgs e)
+        {
+            OuvrirVue(new ClientsView(), "Gestion des clients");
+        }
+
+        private void Reservations_Click(object sender, RoutedEventArgs e)
+        {
+            OuvrirVue(new ReservationsView(), "Gestion des réservations");
+        }
+
+        private static void OuvrirVue(UserControl vue, string titre)
+        {
+            new Window
+            {
+                Title = titre,
+                Content = vue,
+                Width = 1100,
+                Height = 700,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner
+            }.ShowDialog();
         }
 
         private void ChargerDashboard()
@@ -94,6 +119,7 @@ namespace HotelManager.BackOffice
         }
         private void Quitter_Click(object sender, RoutedEventArgs e)
         {
+            SessionService.Fermer();
             Close();
         }
     }
