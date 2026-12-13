@@ -1,14 +1,4 @@
-﻿using HotelManager.Core.Data;
-using System.Text;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+﻿using System.Windows;
 
 namespace HotelManager.BackOffice
 {
@@ -17,25 +7,23 @@ namespace HotelManager.BackOffice
         public MainWindow()
         {
             InitializeComponent();
-
-
-            //try
-            //{
-            //     SqlConnectionTest();
-            //}
-            //catch (Exception ex)
-            //{
-            //    MessageBox.Show(ex.Message);
-            //}
         }
 
-        //private void SqlConnectionTest()
-        //{
-        //    using var connexion = Database.GetConnection();
+        private void Types_Click(object sender, RoutedEventArgs e)
+        {
+            TypeChambreWindow fenetre = new TypeChambreWindow();
+            fenetre.ShowDialog();
+        }
 
-        //    connexion.Open();
-
-        //    MessageBox.Show("Connexion réussie !");
-        //}
+        private void Chambres_Click(object sender, RoutedEventArgs e)
+        {
+            ChambreWindow fenetre = new ChambreWindow();
+            fenetre.ShowDialog();
+        }
+        private void Employes_Click(object sender, RoutedEventArgs e)
+        {
+            EmployeWindow fenetre = new EmployeWindow();
+            fenetre.ShowDialog();
+        }
     }
 }

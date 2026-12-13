@@ -1,0 +1,95 @@
+﻿<Window x:Class="HotelManager.BackOffice.EmployeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Gestion des employés"
+        Height="700" Width="950"
+        WindowStartupLocation="CenterScreen">
+
+    <DockPanel Margin="20">
+
+        <StackPanel DockPanel.Dock="Top">
+
+            <TextBlock Text="Gestion des employés"
+                       FontSize="24"
+                       FontWeight="Bold"
+                       Margin="0,0,0,15"/>
+
+            <TextBlock Text="Nom"/>
+            <TextBox x:Name="TxtNom"
+                     MaxLength="100" Margin="0,3,0,8"/>
+
+            <TextBlock Text="Prénom"/>
+            <TextBox x:Name="TxtPrenom"
+                     MaxLength="100" Margin="0,3,0,8"/>
+
+            <TextBlock Text="Email"/>
+            <TextBox x:Name="TxtEmail"
+                     MaxLength="255" Margin="0,3,0,8"/>
+
+            <TextBlock Text="Téléphone"/>
+            <TextBox x:Name="TxtTelephone"
+                     MaxLength="30" Margin="0,3,0,8"/>
+
+            <TextBlock Text="Fonction"/>
+            <TextBox x:Name="TxtFonction"
+                     MaxLength="100" Margin="0,3,0,8"/>
+
+            <TextBlock Text="Mot de passe (pour l'ajout)"/>
+            <PasswordBox x:Name="TxtPassword"
+                         Margin="0,3,0,8"/>
+
+            <WrapPanel Margin="0,10">
+
+                <Button Content="Ajouter"
+                        Width="100" Margin="5"
+                        Click="Ajouter_Click"/>
+
+                <Button Content="Modifier"
+                        Width="100" Margin="5"
+                        Click="Modifier_Click"/>
+
+                <Button Content="Désactiver"
+                        Width="100" Margin="5"
+                        Click="Supprimer_Click"/>
+
+                <Button Content="Vider"
+                        Width="100" Margin="5"
+                        Click="Vider_Click"/>
+
+            </WrapPanel>
+
+        </StackPanel>
+
+        <DataGrid x:Name="DgEmployes"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  CanUserAddRows="False"
+                  SelectionMode="Single"
+                  SelectionChanged="DgEmployes_SelectionChanged">
+
+            <DataGrid.Columns>
+
+                <DataGridTextColumn Header="ID"
+                    Binding="{Binding IdPersonne}" Width="50"/>
+
+                <DataGridTextColumn Header="Nom"
+                    Binding="{Binding Nom}" Width="*"/>
+
+                <DataGridTextColumn Header="Prénom"
+                    Binding="{Binding Prenom}" Width="*"/>
+
+                <DataGridTextColumn Header="Email"
+                    Binding="{Binding Email}" Width="2*"/>
+
+                <DataGridTextColumn Header="Téléphone"
+                    Binding="{Binding Telephone}" Width="*"/>
+
+                <DataGridTextColumn Header="Fonction"
+                    Binding="{Binding Fonction}" Width="*"/>
+
+            </DataGrid.Columns>
+
+        </DataGrid>
+
+    </DockPanel>
+</Window>
