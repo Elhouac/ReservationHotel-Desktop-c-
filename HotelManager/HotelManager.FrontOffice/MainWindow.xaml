@@ -5,8 +5,19 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:HotelManager.FrontOffice"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
-
-    </Grid>
+        Title="HotelManager - Espace client" Height="620" Width="1000"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Background="#17324D" Padding="14">
+            <DockPanel>
+                <Button DockPanel.Dock="Right" Content="Déconnexion" Padding="12,6" Click="BtnDeconnexion_Click"/>
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="Accueil" Margin="0,0,8,0" Padding="12,6" Click="BtnAccueil_Click"/>
+                    <Button Content="Chambres disponibles" Margin="0,0,8,0" Padding="12,6" Click="BtnChambres_Click"/>
+                    <Button Content="Mes réservations" Padding="12,6" Click="BtnReservations_Click"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+        <ContentControl x:Name="Contenu"/>
+    </DockPanel>
 </Window>
