@@ -82,6 +82,12 @@ namespace HotelManager.BackOffice
             ChargerDashboard();
         }
 
+        private void Export_Click(object sender, RoutedEventArgs e)
+        {
+            ExportWindow f = new ExportWindow();
+            f.ShowDialog();
+        }
+
         private void Quitter_Click(object sender, RoutedEventArgs e)
         {
             Close();

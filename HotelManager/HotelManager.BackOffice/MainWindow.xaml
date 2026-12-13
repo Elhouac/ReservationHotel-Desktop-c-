@@ -47,7 +47,11 @@
             <Button Content="Alertes"
                     Height="45" Margin="10,5"
                     Click="Alertes_Click"/>
-
+            
+            <Button Content="Export des données"
+                    Height="45" Margin="10,5"
+                    Click="Export_Click"/>
+            
             <Button Content="Quitter"
                     Height="45" Margin="10,20"
                     Click="Quitter_Click"/>
