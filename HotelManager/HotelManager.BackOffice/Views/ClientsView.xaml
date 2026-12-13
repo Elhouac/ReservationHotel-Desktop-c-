@@ -1,0 +1,44 @@
+<UserControl x:Class="HotelManager.BackOffice.Views.ClientsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <TextBlock Text="Gestion des clients" FontSize="24" FontWeight="Bold" Margin="0,0,0,14"/>
+        <DockPanel Grid.Row="1" Margin="0,0,0,12">
+            <TextBox x:Name="TxtRecherche" Width="250" Height="28" Margin="0,0,8,0" ToolTip="Nom, prénom, email ou téléphone"/>
+            <ComboBox x:Name="CmbActif" Width="150" Height="28" SelectionChanged="Filtre_Changed">
+                <ComboBoxItem Content="Tous" Tag=""/><ComboBoxItem Content="Actifs" Tag="true" IsSelected="True"/><ComboBoxItem Content="Inactifs" Tag="false"/>
+            </ComboBox>
+            <Button Content="Rechercher" Width="100" Margin="8,0,0,0" Click="BtnRechercher_Click"/>
+            <Button Content="Actualiser" Width="100" Margin="8,0,0,0" Click="BtnActualiser_Click"/>
+        </DockPanel>
+        <DataGrid x:Name="DgClients" Grid.Row="2" AutoGenerateColumns="False" IsReadOnly="True"
+                  CanUserAddRows="False" CanUserSortColumns="True" SelectionChanged="DgClients_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding IdPersonne}" Width="55"/>
+                <DataGridTextColumn Header="Nom" Binding="{Binding Nom}" Width="*"/>
+                <DataGridTextColumn Header="Prénom" Binding="{Binding Prenom}" Width="*"/>
+                <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="2*"/>
+                <DataGridTextColumn Header="Téléphone" Binding="{Binding Telephone}" Width="*"/>
+                <DataGridTextColumn Header="Adresse" Binding="{Binding Adresse}" Width="2*"/>
+                <DataGridCheckBoxColumn Header="Actif" Binding="{Binding Actif}" Width="65"/>
+            </DataGrid.Columns>
+        </DataGrid>
+        <Grid Grid.Row="3" Margin="0,14,0,0">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal">
+                <Button Content="Ajouter" Width="90" Margin="0,0,8,0" Click="BtnAjouter_Click"/>
+                <Button Content="Modifier" Width="90" Margin="0,0,8,0" Click="BtnModifier_Click"/>
+                <Button Content="Désactiver" Width="100" Margin="0,0,8,0" Click="BtnDesactiver_Click"/>
+                <Button Content="Réactiver" Width="90" Click="BtnReactiver_Click"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <Button Content="‹" Width="32" Click="BtnPrecedent_Click"/>
+                <TextBlock x:Name="TxtPage" VerticalAlignment="Center" Margin="10,0"/>
+                <Button Content="›" Width="32" Click="BtnSuivant_Click"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>

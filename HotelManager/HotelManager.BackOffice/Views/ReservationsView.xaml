@@ -1,0 +1,18 @@
+<UserControl x:Class="HotelManager.BackOffice.Views.ReservationsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="20">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <TextBlock Text="Gestion des réservations" FontSize="24" FontWeight="Bold" Margin="0,0,0,14"/>
+        <WrapPanel Grid.Row="1" Margin="0,0,0,12">
+            <TextBox x:Name="TxtRecherche" Width="220" Height="28" ToolTip="Référence ou ID client" Margin="0,0,8,0"/>
+            <ComboBox x:Name="CmbStatut" Width="140" Height="28" Margin="0,0,8,0"><ComboBoxItem Content="Tous" IsSelected="True"/><ComboBoxItem Content="En attente"/><ComboBoxItem Content="Confirmee"/><ComboBoxItem Content="En cours"/><ComboBoxItem Content="Terminee"/><ComboBoxItem Content="Annulee"/></ComboBox>
+            <DatePicker x:Name="DateDebut" Width="135" Margin="0,0,8,0"/>
+            <DatePicker x:Name="DateFin" Width="135" Margin="0,0,8,0"/>
+            <Button Content="Filtrer" Width="85" Click="BtnFiltrer_Click"/><Button Content="Actualiser" Width="90" Margin="8,0,0,0" Click="BtnActualiser_Click"/>
+        </WrapPanel>
+        <DataGrid x:Name="DgReservations" Grid.Row="2" AutoGenerateColumns="False" IsReadOnly="True" CanUserSortColumns="True" CanUserAddRows="False">
+            <DataGrid.Columns><DataGridTextColumn Header="ID" Binding="{Binding IdReservation}" Width="55"/><DataGridTextColumn Header="Référence" Binding="{Binding Reference}" Width="2*"/><DataGridTextColumn Header="Client" Binding="{Binding IdClient}" Width="70"/><DataGridTextColumn Header="Chambre" Binding="{Binding IdChambre}" Width="75"/><DataGridTextColumn Header="Arrivée" Binding="{Binding DateArrivee, StringFormat=d}" Width="100"/><DataGridTextColumn Header="Départ" Binding="{Binding DateDepart, StringFormat=d}" Width="100"/><DataGridTextColumn Header="Personnes" Binding="{Binding NbPersonnes}" Width="80"/><DataGridTextColumn Header="Total" Binding="{Binding MontantTotal, StringFormat=N2}" Width="90"/><DataGridTextColumn Header="Statut" Binding="{Binding Statut}" Width="100"/></DataGrid.Columns>
+        </DataGrid>
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0"><Button Content="Statut sélectionné :" IsEnabled="False" Margin="0,0,6,0"/><ComboBox x:Name="CmbNouveauStatut" Width="130" Margin="0,0,6,0"><ComboBoxItem Content="En attente"/><ComboBoxItem Content="Confirmee"/><ComboBoxItem Content="En cours"/><ComboBoxItem Content="Terminee"/><ComboBoxItem Content="Annulee"/></ComboBox><Button Content="Appliquer" Width="90" Click="BtnStatut_Click"/></StackPanel>
+    </Grid>
+</UserControl>
