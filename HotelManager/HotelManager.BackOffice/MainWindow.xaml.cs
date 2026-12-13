@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using HotelManager.Core.Data;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -11,14 +12,30 @@ using System.Windows.Shapes;
 
 namespace HotelManager.BackOffice
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
         public MainWindow()
         {
             InitializeComponent();
+
+
+            //try
+            //{
+            //     SqlConnectionTest();
+            //}
+            //catch (Exception ex)
+            //{
+            //    MessageBox.Show(ex.Message);
+            //}
         }
+
+        //private void SqlConnectionTest()
+        //{
+        //    using var connexion = Database.GetConnection();
+
+        //    connexion.Open();
+
+        //    MessageBox.Show("Connexion réussie !");
+        //}
     }
 }
