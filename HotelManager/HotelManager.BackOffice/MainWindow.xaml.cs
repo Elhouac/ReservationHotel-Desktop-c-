@@ -87,7 +87,11 @@ namespace HotelManager.BackOffice
             ExportWindow f = new ExportWindow();
             f.ShowDialog();
         }
-
+        private void Historique_Click(object sender, RoutedEventArgs e)
+        {
+            HistoriqueWindow f = new HistoriqueWindow();
+            f.ShowDialog();
+        }
         private void Quitter_Click(object sender, RoutedEventArgs e)
         {
             Close();
