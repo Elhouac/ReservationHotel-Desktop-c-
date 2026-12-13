@@ -1,31 +1,144 @@
 ﻿<Window x:Class="HotelManager.BackOffice.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="HotelManager"
-        Height="450" Width="800">
+        Title="HotelManager - BackOffice"
+        Height="650" Width="1100"
+        WindowStartupLocation="CenterScreen"
+        Background="#F3F4F6">
 
-    <StackPanel Margin="30">
+    <Grid>
 
-        <TextBlock Text="Administration de l'hôtel"
-                   FontSize="25"
-                   Margin="0,0,0,30"/>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="230"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
 
-        <Button Content="Gestion des types de chambres"
-                Height="45" Margin="5"
-                Click="Types_Click"/>
+        <!-- Menu gauche -->
 
-        <Button Content="Gestion des chambres"
-                Height="45" Margin="5"
-                Click="Chambres_Click"/>
+        <StackPanel Grid.Column="0"
+                    Background="#243447">
 
-        <Button Content="Gestion des employés"
-                Height="45" Margin="5"
-                Click="Employes_Click"/>
+            <TextBlock Text="HotelManager"
+                       Foreground="White"
+                       FontSize="25"
+                       FontWeight="Bold"
+                       Margin="20,30"/>
 
-        <Button Content="Gestion des paiements"
-                Height="45" Margin="5"
-                Click="Paiements_Click"/>
+            <Button Content="Tableau de bord"
+                    Height="45" Margin="10"
+                    Click="Actualiser_Click"/>
 
-    </StackPanel>
+            <Button Content="Types de chambres"
+                    Height="45" Margin="10,5"
+                    Click="Types_Click"/>
+
+            <Button Content="Chambres"
+                    Height="45" Margin="10,5"
+                    Click="Chambres_Click"/>
+
+            <Button Content="Employés"
+                    Height="45" Margin="10,5"
+                    Click="Employes_Click"/>
+
+            <Button Content="Paiements"
+                    Height="45" Margin="10,5"
+                    Click="Paiements_Click"/>
+
+            <Button Content="Alertes"
+                    Height="45" Margin="10,5"
+                    Click="Alertes_Click"/>
+
+            <Button Content="Quitter"
+                    Height="45" Margin="10,20"
+                    Click="Quitter_Click"/>
+
+        </StackPanel>
+
+        <!-- Tableau de bord -->
+
+        <StackPanel Grid.Column="1" Margin="30">
+
+            <TextBlock Text="Tableau de bord"
+                       FontSize="30"
+                       FontWeight="Bold"/>
+
+            <TextBlock Text="Statistiques de l'hôtel"
+                       Foreground="Gray"
+                       FontSize="16"
+                       Margin="0,5,0,25"/>
+
+            <UniformGrid Columns="3" Rows="2">
+
+                <Border Background="White"
+                        Margin="5" Padding="20">
+                    <StackPanel>
+                        <TextBlock Text="Chambres"/>
+                        <TextBlock x:Name="TxtChambres"
+                                   FontSize="30"
+                                   FontWeight="Bold"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="White"
+                        Margin="5" Padding="20">
+                    <StackPanel>
+                        <TextBlock Text="Maintenance"/>
+                        <TextBlock x:Name="TxtMaintenance"
+                                   FontSize="30"
+                                   Foreground="Orange"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="White"
+                        Margin="5" Padding="20">
+                    <StackPanel>
+                        <TextBlock Text="Réservations confirmées"
+                                   TextWrapping="Wrap"/>
+                        <TextBlock x:Name="TxtReservations"
+                                   FontSize="30"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="White"
+                        Margin="5" Padding="20">
+                    <StackPanel>
+                        <TextBlock Text="Employés actifs"/>
+                        <TextBlock x:Name="TxtEmployes"
+                                   FontSize="30"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="White"
+                        Margin="5" Padding="20">
+                    <StackPanel>
+                        <TextBlock Text="Total encaissé"/>
+                        <TextBlock x:Name="TxtPaiements"
+                                   FontSize="25"
+                                   Foreground="Green"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="White"
+                        Margin="5" Padding="20">
+                    <StackPanel>
+                        <TextBlock Text="Alertes non lues"/>
+                        <TextBlock x:Name="TxtAlertes"
+                                   FontSize="30"
+                                   Foreground="Red"/>
+                    </StackPanel>
+                </Border>
+
+            </UniformGrid>
+
+            <Button Content="Actualiser les statistiques"
+                    Height="40"
+                    Width="220"
+                    Margin="5,25"
+                    HorizontalAlignment="Left"
+                    Click="Actualiser_Click"/>
+
+        </StackPanel>
+
+    </Grid>
 
 </Window>

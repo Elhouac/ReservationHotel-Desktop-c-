@@ -1,42 +1,90 @@
-﻿using System.Windows;
+﻿using System;
+using System.Windows;
+using HotelManager.Core.Repositories;
 
 namespace HotelManager.BackOffice
 {
     public partial class MainWindow : Window
     {
+        DashboardRepository repo = new DashboardRepository();
+
         public MainWindow()
         {
             InitializeComponent();
+            ChargerDashboard();
+        }
+
+        private void ChargerDashboard()
+        {
+            try
+            {
+                TxtChambres.Text =
+                    repo.NombreChambres().ToString();
+
+                TxtMaintenance.Text =
+                    repo.NombreMaintenance().ToString();
+
+                TxtReservations.Text =
+                    repo.NombreReservations().ToString();
+
+                TxtEmployes.Text =
+                    repo.NombreEmployes().ToString();
+
+                TxtPaiements.Text =
+                    repo.TotalPaiements().ToString("F2") + " DH";
+
+                TxtAlertes.Text =
+                    repo.NombreAlertes().ToString();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
 
         private void Types_Click(object sender, RoutedEventArgs e)
         {
             TypeChambreWindow f = new TypeChambreWindow();
             f.ShowDialog();
+            ChargerDashboard();
         }
 
         private void Chambres_Click(object sender, RoutedEventArgs e)
         {
             ChambreWindow f = new ChambreWindow();
             f.ShowDialog();
+            ChargerDashboard();
         }
 
         private void Employes_Click(object sender, RoutedEventArgs e)
         {
             EmployeWindow f = new EmployeWindow();
             f.ShowDialog();
+            ChargerDashboard();
         }
 
         private void Paiements_Click(object sender, RoutedEventArgs e)
         {
             PaiementWindow f = new PaiementWindow();
             f.ShowDialog();
+            ChargerDashboard();
         }
 
         private void Alertes_Click(object sender, RoutedEventArgs e)
         {
             AlerteWindow f = new AlerteWindow();
             f.ShowDialog();
+            ChargerDashboard();
+        }
+
+        private void Actualiser_Click(object sender, RoutedEventArgs e)
+        {
+            ChargerDashboard();
+        }
+
+        private void Quitter_Click(object sender, RoutedEventArgs e)
+        {
+            Close();
         }
     }
 }
